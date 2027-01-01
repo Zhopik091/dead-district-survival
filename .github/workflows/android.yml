@@ -27,7 +27,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: gradle -p dead-district-survival assembleDebug
+        run: sed -i "s/jvmTarget = '17'/jvmTarget = '1.8'/g; s/jvmTarget = \"17\"/jvmTarget = \"1.8\"/g" dead-district-survival/app/build.gradle && gradle -p dead-district-survival assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
